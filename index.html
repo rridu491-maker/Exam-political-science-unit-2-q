@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাষ্ট্রবিজ্ঞান পরীক্ষা</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .header { text-align: center; color: #1a5276; margin-bottom: 20px; }
+        .rules { background: #fdf2f2; padding: 15px; border-radius: 10px; border-left: 5px solid #e74c3c; color: #c0392b; font-size: 14px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 14px; background: #27ae60; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="startScreen">
+    <div class="header">
+        <h2>রাষ্ট্রবিজ্ঞান পরীক্ষা</h2>
+    </div>
+    <div class="rules">
+        <b>সতর্কবার্তা:</b> পরীক্ষা চলাকালীন ট্যাব পরিবর্তন বা রিফ্রেশ করলে পরীক্ষা বাতিল বলে গণ্য হবে। দ্বিতীয়বার পরীক্ষা দেওয়ার সুযোগ নেই। সততার সাথে পরীক্ষা দিন।
+    </div>
+    <input type="text" id="sName" placeholder="আপনার নাম">
+    <input type="text" id="sClass" placeholder="আপনার ক্লাস">
+    <input type="text" id="sSchool" placeholder="স্কুলের নাম">
+    <input type="date" id="sDate">
+    <button class="btn" onclick="startExam()">পরীক্ষা শুরু করুন</button>
+</div>
+
+<script>
+    function startExam() {
+        const name = document.getElementById('sName').value;
+        if(!name) return alert("দয়া করে আপনার নাম লিখুন!");
+        
+        // সিকিউরিটি চেক: একবার শুরু করলে সেশনে লক হয়ে যাবে
+        sessionStorage.setItem("examStarted", "true");
+        window.location.href = "exam.html"; // পরবর্তী ধাপের জন্য প্রস্তুত
+    }
+</script>
+</body>
+</html>
